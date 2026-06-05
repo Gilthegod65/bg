@@ -1,0 +1,635 @@
+je veux quand on faire des entrées  dans la page entree.php on va retrouver dans la page de magasin.php précisément dans Matières Premières et il aura Nom des Produits, Stock Restant ça va prendre en compte le nom du produit qui été ajouté fera l'addition  ou fera moin lorsqu'on vend c'est à dire ça va enlever par nombre de quantité ajouter en respectant le nom de chaque Matières Premières et non faire une liste à chaque fois .  Dans la sortie.php on verra dans magasin.php précisément dans Produits Finis  nom des produits , quantités et n de celui qui à faire sortie les produits tous ça  également dans magazin.php.  je vais t'envoyer les code de actuel de entree.php  et sortie.php sans modifier le système.
+
+
+je veux que les choses reste les dans magasin.php dans Matières Premières et Produits Finis c'est à dire Produit sur Produit, Stock restant sur Stock restant et Date & heure sur Date & heure bien sûr sans changer le système
+
+
+je veux que les choses reste les dans vente.php dans Matières Premières et Produits Finis c'est à dire
+Produit sur Produit,	Prix sur Prix,	Quantité sur Quantité,	Total sur tolal, Vendeur sur Vendeur, Client sur Client,	Téléphone sur Téléphone et	Date sur Date bien sûr sans changer le système. et puis je veux que la vente donne le total quand on met les information
+
+dans la page de rapport précisement dans informations_entreprise.php, je veux qu'on ajuste bien les information et on va ajouter IFU et RCCM (Registre de Commerce) : 
+
+dans parametres.php précisément au niveau de Changer le logo du site je veux qu'on ajoute input (Nom de l'entreprise) en bas de choisir un fichier lorsque je clic sur  Mettre à jour je verrai sur les pages  dashboard.php, entree.php, usage.php, sortie.php, produits.php, personnels.php, partenaires.php, magasin.php, corbeille.php, articles.php
+
+maintenent on va faire en sorte que grace au quantite qui est dans entree.php nous allons qui va nous permettre vendre dans vente.php sans changer le système voila vente.php :
+
+
+je veux que dans la page de rapport précisement sur le pdf, affiche tous les informations comme ETIM-Bénin
+Logo, Email : , Téléphone : , Adresse : PORTO-NOVO, IFU :  et RCCM :  bien sûr sans changer le  système 
+
+
+au niveau tableau, on voir que chaque chose est décalé, par exemple Catégorie sous Catégorie Article sous Article, Qté sous Qté Sortant sous Sortant Motif sous Motif Date sous Date Action sous Action corrige moi ça sans changer le système
+
+
+dans sortie.php on vas voir six champs Catégorie dont Matières Premières , Produits finis, Boutique et Autres. j'explique si c'est le champ de Matières Premières et si j'ajoute un article depuis articles.php on verra ça dans sortie.php. Dans sortie.php il aura une option qui va gérer tous, ça veux dire qu'on va effacer le champ -- Produit (stock) -- et ajouté Choisir catégorie : Matières Premières; Produits finis; Boutique et autres. Puis ajouter le champ Ajouter -- Choisir l'article -- donc quand on si on sélectionne par exemple Boutique ça va me faire apparaître tous ce qui est dans Catégorie boutique comme sélection sans changer le système
+
+je veux un autre menu qu'on va nommer Articles gâté / corbeille dans corbeille.php on vas voir six champs dont Matières Premières , Produits finis, Boutique et Autres. j'explique si c'est le champ de Matières Premières et si j'ajoute quelque chose on verra ça dans corbeille.php. Dans corbeille.php il aura une option qui va gerer tous, ça veux dire que le champ du produit deviendra une selection Matières Premières; Produits finis; Boutique et autres. donc quand on selectnne par exemple Boutique ça va me faire apparaître tous ce qui est aticles.php précisemment dans Boutique comme selection ET sur le reste aussi. donc on verra input : Catégorie(selection), --Choisir Article--(option), quantité, nom du sortant et motif. il aura Action supprimer et modifier (icon) on va aussi utiliser les mêmes design que les autres menus
+
+je veux un autre menu qu'on va nommer Unité de mesure dans unite.php on vas voir un champ . j'explique un input en haut de ça est ecrit unité de mesure avec un bouton ajouter. il aura Action supprimer et modifier(icon) on va aussi utiliser les mêmes design que les autres menus
+
+sans changer le système je veux que quand j'ajoute un nouvel article en choisissant un catégorie dans articles.php on vas trouver chaque article par catégorie dans chaque page
+
+
+Avant de continuer ajouter le nom de celui qui a fait quelque chose et puis enlever la date dans Liste des sorties qu'on dois remplacer par Nom de celui qui fait sortie
+
+Dans la produits.php on verra dans magasin.php précisément dans Produits Finis et il aura Nom des Produits, Stock Restant ça va prendre en compte le nom du produit qui été ajouté fera l'addition  ou fera moins lorsqu'on vend c'est à dire ça va enlever par nombre de quantité ajouter en respectant le nom de chaque Produits Finis et non faire une liste à chaque fois .
+ je vais t'envoyer les code de actuel de magasin.php, entree.php, sortie.php, produits.php et vente.php sans modifier le système.
+
+ maintenant je veux que partenaires.php lorsqu'on ajoute Agents travailleurs je verrai ça dans usage.php présicément Nom du sortant. Donc dans usage.php input(Nom du sortant) deviendra une select. sans changer le système  
+
+ maintenant je veux que partenaires.php lorsqu'on ajoute fournisseur je verrai ça dans entree.php présicément fournisseur. Donc dans entree.php input(founisseur) deviendra une select. sans changer le système 
+
+ maintenant je veux que partenaires.php lorsqu'on ajoute Agents travailleurs je verrai ça dans usage.php présicément Nom du sortant. Donc dans usage.php input(Nom du sortant) deviendra une select. sans changer le système  
+
+ Maintenent dans articles.php nous allons faire que tolérance seuil fonctionne sur les catégorie: Matières Premières , Produits finis, Boutique et Autres, c'est à dire quand on je met 5 dans tolérance seuil et si c'est inferieur ou égal 5 on verra message avec bien styler dans les autres pages pour dit que tel catégorie a atteint seuil de 5 genre avertissement ça sera sur les autres. sans changer le système
+
+ D'abord il faut mettre jour la table en regardant Catégorie Produit, Quantité, Unité, Fournisseur,Commentaire, Prix achat et Prix vente date et action Modifier et supprimer (icon) dans entree.php sans changer le système
+
+ CREATE TABLE IF NOT EXISTS ventes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    produit VARCHAR(100) NOT NULL,
+    prix FLOAT NOT NULL,
+    quantite INT NOT NULL,
+    total FLOAT GENERATED ALWAYS AS (prix * quantite) STORED,
+    vendeur VARCHAR(100),
+    client VARCHAR(100),
+    telephone VARCHAR(20),
+    date_vente TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+pourquoi dans partenaires.php, au niveau de la table quand on clic sur fournisseurs on ne voir par Nom (Identité), Téléphone 1, Téléphone 2 normalement quand je clic sur fournisseurs je devrais voir fournisseurs on ne voir par Nom (Identité), Téléphone 1, Téléphone 2 une cliqué sur la fornisseurs au niveau Tous les partenaires precisement fornisseurs, on voir la même chose que Agents travailleurs et clients
+
+Maintenant je veux voir ce qui a été ajouté par article depuis entree.php dans magasin.php précisément au niveau de la table, stock_restant fonctionne grâce au quantité
+
+je veux que chaque article ajouté dans articles.php avec sa catégorie soit automatiquement disponible dans corbeille.php sous la bonne catégorie, sans toucher au reste du système actuel.
+
+historique des mouvements sans changer le système articles.php
+// supprimer
+ALTER TABLE entrees DROP COLUMN produit;
+ALTER TABLE sorties DROP COLUMN produit; supprimer dans  SQL
+
+// modifier
+UPDATE entrees e
+JOIN articles a ON e.produit = a.nom
+SET e.article_id = a.id;
+
+UPDATE sorties s
+JOIN articles a ON s.produit = a.nom
+SET s.article_id = a.id; 
+
+
+dans magasin.php on vas voir six champs Catégorie dont Matières Premières , Produits finis, Boutique et Autres. j'explique si c'est le champ de Matières Premières et si j'ajoute un article depuis articles.php on verra ça dans magasin.php. Dans magasin.php. sélectionne par exemple Boutique ça va me faire apparaître tous ce qui est dans Catégorie boutique comme sélection sans changer le systèm
+
+
+je veux que dans magasin.php le message affiche comme popu stylé pour chaque onglet et non en en désordre comme
+
+
+dans Dashboard je veux que tu ajoutes liste récent vente pour c'est à dire je veux voir la vente récemment sans changer le système volia dashboard.php
+
+
+pourquoi je ne voir par tous ce qui est et dans articles.php  précisément Matières Premières, Produits finis, Boutique et Autres dans vente.php précisément dans -- Choisir l'article -- c'est à dire quand si je  sélectionne par exemple Matières Premières ça va me faire apparaître tous ce ajouter comme article Matières Premières, si je  sélectionne par exemple Produits finis ça va me faire apparaître tous ce ajouter comme article Produits finis, si je  sélectionne par exemple  Boutique ça va me faire apparaître tous ce ajouter comme article  Boutique, si je  sélectionne par exemple  Autres ça va me faire apparaître tous ce ajouter comme article  Autres articles.php précisément dans Boutique 
+
+
+dans vente.php on vas voir six champs Catégorie dont Matières Premières, Produits finis, Boutique et Autres. j'explique si c'est le champ de Matières Premières et si j'ajoute un article depuis articles.php on verra ça dans vente.php. Dans vente.php. sélectionne par exemple Boutique ça va me faire apparaître  ce qui est dans Catégorie boutique precisemnt dan in comme sélection sans changer le systèm
+
+
+
+sans changer le système, nous faire que lorsque j'ajoute un article dans chaque catégorie depuis articles.php je vais les retrouver usage.php grâce au choix de chaque catégorie
+
+si je sélectionne par exemple Matières Premières ça va me faire apparaître qui ce été  ajouter comme article Matières Premières depuis articles.php, si je sélectionne par exemple Produits finis ça va me faire apparaître qui ce  été ajouter comme article Produits finis, si je sélectionne par exemple Boutique ça va me faire apparaître qui ce été ajouter comme article Boutique, si je sélectionne par exemple Autres ça va me faire apparaître qui  ce été ajouter comme article Autres articles.php précisément dans Boutique
+
+dans corbeille.php on vas voir six champs Catégorie dont Matières Premières , Produits finis, Boutique et Autres. 
+j'explique si c'est le champ de Matières Premières et si j'ajoute un article depuis articles.php on verra ça dans corbeille.php. Dans corbeille.php il aura une option qui va gérer tous, ça veux dire qu'on va effacer le champ -- Produit (stock) -- et ajouté Choisir catégorie : Matières Premières; Produits finis; Boutique et autres. Puis ajouter le champ Ajouter -- Choisir l'article -- donc quand on si on sélectionne par exemple Boutique ça va me faire apparaître tous ce qui est dans Catégorie boutique comme sélection sans changer le système
+
+sans changer le système, nous faire que lorsque j'ajoute un article dans chaque catégorie depuis articles.php je vais les retrouver sortie.php gâce au choix de chaque catégorie
+
+dans vente.php on vas voir six champs Catégorie dont Matières Premières , Produits finis, Boutique et Autres. j'explique si c'est le champ de Matières Premières et si j'ajoute un article depuis articles.php on verra ça dans vente.php. Dans vente.php il aura une option qui va gérer tous, ça veux dire qu'on va effacer le champ -- Sélectionner un produit -- et ajouté Choisir catégorie : Matières Premières; Produits finis; Boutique et autres. Puis ajouter le champ Ajouter -- Choisir l'article -- donc quand si on sélectionne par exemple Boutique ça va me faire apparaître ce qui est dans Catégorie boutique comme sélection sans changer le système
+
+
+maintenant je veux que partenaires.php lorsqu'on ajoute Agents travailleurs je verrai ça dans usage.php présicément Nom du sortant. Donc dans usage.php input(Nom du sortant) deviendra une select. sans changer le système
+
+maintenant je veux que partenaires.php lorsqu'on ajoute Clients je verrai ça dans vente.php présicément client. Donc dans vente.php input(Client) deviendra une select et faire apparaitre les numeros ajouter le client de input (telephone). sans changer le système
+
+
+
+maintenant je veux que partenaires.php lorsqu'on ajoute Clients je verrai ça dans vente.php précisément client. Donc dans vente.php input(Client) deviendra une select et faire apparaitre les numéros ajouter le client de input (telephone) c'est à dire on doit récupérer les deux numéros ajouter dans partenaires.php grâce au nom du client sélectionner. sans changer le système
+
+
+je ne vois toujours par  depuis partenaires.php lorsqu'on ajoute Agents travailleurs je verrai ça dans vente.php présicément client. Donc dans vente.php input(Vendeur) deviendra une select. sans changer le système
+
+
+je ne vois toujours par   Agents travailleurs ajouter depuis partenaires.php dans vente.php je veux que dans vente.php quand je sélectionne le nom du client (-- Choisir le vendeur --) je vais retrouver ses deux  numéros dans input (Téléphone) de vente.php sans changer le système 
+
+maintenant, je veux que dans partenaires.php précisément  Clients que j'ai ajouter s'affiche dans la page vente.php plus précisément select client et les téléphone 1 et 2 doit apparaitre dans vente.php précisément select de -- Téléphone -- c'est ç dire quand je clic sur le non du client afficher dans ma page vente.php, je verrai automatquement ses numeros dans -- Téléphone -- sans chancger le système
+
+
+maintenant je veux que partenaires.php lorsqu'on ajoute Clients je verrai ça dans vente.php présicément Client et toujours dans partenaires.php precisement dans client les telephone ajouter pour le client on verra ça dans vente précisement input (Téléphone). Donc dans vente.php input(Client) deviendra une select et toujours dans vente.php (Téléphone) deviendra select qui va reccupérer tous les telephone du client grâce au nom selectionner. sans changer le système
+
+
+maintenant je veux que unite.php lorsqu'on ajoute Unité de mesure je verrai ça dans entree.php présicément Unité. Donc dans entree.php (-- faire un choix --) deviendra une select. sans changer le système 
+
+
+maintenant je veux voir Seuil de tolérance ajouter depius articles.php dans magasin.php à côté des onglet Matières Premières Produits Finis Boutique et Autres dans  
+
+dans sortie.php je veux qu'on ajoute un Unité (-- faire un choix --) deviendra une select et quand on ajoute de depuis unite.php on va trouver ça dans  sortie.php. sans changer le système
+
+
+on va faire une modification Dans corbeille.php précisément dans Gâté par qui ? on va le remplacer par option -- Gâté par qui ? -- et puis on ajoute une un autre select qui sera nom et prénom. Donc quand on clic option -- Gâté par qui ? -- on verra Agents travailleurs et Fournisseurs quand on sélectionne par exemple Agents travailleurs on verra on dans option nom et prénom ce qui a été ajouter depuis partenaires.php précisément dans Agents travailleurs. sans changer le système
+
+
+on va faire une modification Dans vent.php précisément dans Gâté par qui ? on va le remplacer par option -- Gâté par qui ? -- et puis on ajoute une un autre select qui sera nom et prénom. Donc quand on clic option -- Gâté par qui ? -- on verra Agents travailleurs et Fournisseurs quand on sélectionne par exemple Agents travailleurs on verra on dans option nom et prénom ce qui a été ajouter depuis partenaires.php précisément dans Agents travailleurs. sans changer le système
+
+dans vente.php je veux que les deux numeros apprait dans telephone la partir entourer une fois cliquer sur fidaosse ou autre nom
+
+maintenant je veux que dans les téléphones ajouter pour les clients dans partenaires.php affiche dans vente.php pecisementda
+
+
+option.textContent = fullName + (telDisplay ? ' (' + telDisplay + ')' : '');
+
+// afficher seulement le nom du client
+option.textContent = fullName;
+
+// horrzontal 
+// vider la liste
+telephoneInput.innerHTML = '<option value="">-- Téléphone --</option>';
+
+// ajouter téléphone 1
+if(tel1 !== ''){
+    const opt1 = document.createElement('option');
+    opt1.value = tel1;
+    opt1.textContent = tel1;
+    telephoneInput.appendChild(opt1);
+}
+
+// ajouter téléphone 2
+if(tel2 !== ''){
+    const opt2 = document.createElement('option');
+    opt2.value = tel2;
+    opt2.textContent = tel2;
+    telephoneInput.appendChild(opt2);
+}
+
+// vertacal
+
+
+je veux un autre menu qu'on va nommer Bilan de mesure dans bilan.php on vas verrras tous ce qui est sur dashbaord.php dans bilan.php sans changer le système
+
+
+maintenant dans bilan.php on va effacer les listes recents sans changer le système
+
+maitenant dans bilan.php nous allons dupliquer 10 fois  <!-- STATS HORIZONTALES -->
+<div class="flex flex-wrap justify-between gap-4 mb-6">
+
+    <!-- Produits -->
+    <div class="flex-1 min-w-[180px] bg-white p-4 rounded shadow text-center">
+        <div class="text-xs text-gray-500">Produits</div>
+        <div class="text-2xl font-bold" id="statProduits">
+    <?= $totalProduits ?>
+</div>
+    </div>
+
+    <!-- Chiffre d'affaires -->
+    <div class="flex-1 min-w-[180px] bg-white p-4 rounded shadow text-center">
+        <div class="text-xs text-gray-500">Chiffre d'affaires</div>
+       <div class="text-2xl font-bold text-green-600" id="statVentes">
+    <?= number_format($totalVentes,0,',',' ') ?> FCFA
+</div>
+    </div>
+
+    <!-- Bénéfice total -->
+    <div class="flex-1 min-w-[180px] bg-white p-4 rounded shadow text-center">
+        <div class="text-xs text-gray-500">Bénéfice total</div>
+        <div class="text-2xl font-bold text-emerald-700" id="statBenefice">
+    <?= number_format($beneficeTotal,0,',',' ') ?> FCFA
+</div>
+        <div class="text-xs text-gray-400 mt-1">
+            Aujourd’hui : <?= number_format($beneficeJour,0,',',' ') ?> FCFA
+        </div>
+    </div>
+
+</div>
+
+maintenant je veux que articles.php.php lorsqu'on ajoute categorie Matières Premières, Produits finis, Boutique et Autres je verrai ça dans corbeille.php présicément -- Choisir Article -- cest à dire que quand je selectionne Matières Premières je verrai tous ce qui a été ajouter dans -- Choisir Article -- , si je selectionne Produits finis je verrai tous ce qui a été ajouter dans -- Choisir Article --, si je selectionne Boutique je verrai tous ce qui a été ajouter dans -- Choisir Article -- et si je selectionne Aures je verrai tous ce qui a été ajouter dans -- Choisir Article --  fais moi ça sans changer le système
+
+dans dashboard.php nous tous effacer on vas mettre bienvenue chez Diallo Store avec un bon style le titre "bienvenue chez Diallo Store" qui serait en train de défiler tous doucement vers la gauche en grand caractère. il aura plusieurs images qui seront en train de changer automatiquement avec un design professionnel
+
+au niveau table, on voir que chaque chose est décalé, par exemple Catégorie sous Catégorie Catégorie   sous Catégorie , Article sous Article Gâté par qui ? sous Gâté par qui ? Nom,  prénom sous Nom prénom, Commentaire sous Commentaire Date sous Date Action sous Action corrige moi ça sans changer le système
+
+
+
+je veux créer un menu et quand je clic sur ça va me faire apparaitre les menus c'est sur l'image pour mes menus dans sidebar.php sans changer le système 
+
+est ce qu'on peut faire en sorte que chaque année la personne va cliquer sur un bouton reset c'est à dire remettre le bilan à zéro sans effacer les bilans de l'année précédente on conserver ça peut on aura besoin de consulter après
+
+// pour les table
+class="w-full text-sm border border-gray-200 table-auto"
+class="w-full text-sm border border-gray-200 table-fixed"
+
+
+maintenent je contacte que le bouton modifier ne fontionne pas pourquoi corrige moi ça sans changer le système
+
+dans parametres.php on va ajouter un autre onglet qu'on va nommé accueil anime, dans accueil anime il aura input et un bouton modifier bien styler qui pourra me permettre de modifier dans dashboard.php sans changer le système <h1 class="text-3xl md:text-5xl lg:text-7xl font-extrabold text-amber-700 titre-defile text-center">
+Bienvenue chez Diallo Store
+</h1>
+parmetres.php : 
+
+
+ALTER TABLE parametres
+ADD COLUMN slider1 VARCHAR(255) DEFAULT NULL,
+ADD COLUMN slider2 VARCHAR(255) DEFAULT NULL,
+ADD COLUMN slider3 VARCHAR(255) DEFAULT NULL,
+ADD COLUMN slider4 VARCHAR(255) DEFAULT NULL,
+ADD COLUMN slider5 VARCHAR(255) DEFAULT NULL,
+ADD COLUMN slider6 VARCHAR(255) DEFAULT NULL;
+
+// modifier un champ
+ALTER TABLE sortie CHANGE produit article VARCHAR(255);
+
+DESCRIBE sorties;
+
+ALTER TABLE sorties ADD COLUMN article VARCHAR(255) AFTER categorie;
+
+supr
+ALTER TABLE entrees DROP COLUMN prix_achat;
+ALTER TABLE entrees DROP COLUMN prix_vente;
+
+dans parametres.php précisément Accueil anime on va ajouter  dans accueil anime il aura input et un bouton modifier bien styler qui pourra me permettre de modifier dans dashboard.php sans changer le système <h1 class="text-3xl md:text-5xl lg:text-7xl font-extrabold text-amber-700 titre-defile text-center">
+Bienvenue chez Diallo Store
+</h1>
+parmetres.php :
+
+dans parametres.php précisément Accueil anime quand on modifie les image ça ne  marche pardans dashboard.php c'est à dire que les image ne change par dans dashboard.php et je veux que les image soit sur que importe le type de format (jpg, jpeg, png et autres) sans changer le système
+
+
+dans vente.php, au niveau de table je veux que tu ajoute Catégorie et remplace produit par Article sans changer le système 
+
+maintenant on reprendre tous les calcules d'avant, je veux que dans vente.php, avant de vendre des articles il faut que la vente fouille dans magasin.php, c'est à dire que grâce au stocks restant magasin précisément article de tous les catégories je veux dire que vente va regarder dans magasin grâce au stock restant de chaque catégorie donc vente si un article qui est dans magazin est zéro la vente n'aura par lieu, donc si on vend dans vente.php le stock restant vas dimunier 
+
+maintenant on reprendre tous les calcules d'avant, je veux que dans vente.php, avant de vendre des articles il faut que la vente fouille dans magasin.php, c'est à dire que grâce au stocks restant magasin précisément article de tous les catégories je veux dire que vente va regarder dans magasin grâce au stock restant de chaque catégorie donc vente si un article qui est dans magasin est zéro la vente n'aura par lieu, mais si il y a le nombre demander on peu vendre sans changer le système
+
+maintenant on reprendre tous les calcules d'avant, je veux que dans vente.php, avant de vendre des articles il faut que la vente fouille dans magasin.php, c'est à dire que grâce au stocks restant magasin précisément article de tous les catégories je veux dire que vente va regarder dans magasin grâce au stock restant de chaque catégorie donc vente si un article qui est dans magasin est zéro la vente n'aura par lieu (Matières Premières, Produits Finis, Boutique et Autres), mais si il y a le nombre demander on peu vendre((Matières Premières, Produits Finis, Boutique et Autres) sans changer le système
+
+
+
+dans partenaires.php au niveau de action quand je clic sur modifier ça va doit ouvrir une fenêtre comme dans articles.php pour pourvoir faire modication  , c'est à dire dans partenaires.php normalement ça ouvert une petite fenêtre pour que je pusse modifier sans changer le système
+
+
+dans entree.php on va effacer modifier_entree.php donc si je  clique sur Modifier, ça ouvre une fenêtre (modal Tailwind) et clique sur enregister ça dois modifier sans changer le système
+
+entree.php je veux qu'on enleve Prix achat et Prix vente de page au complet de reajuster la table sans changer le système 
+Dans entree.php je veux qu'on enleve Prix achat et Prix vente de page au complet de reajuster la table; je ne veux plus voir Prix achat et Prix vente ni dans tabla dans entree.php sans changer le système  
+
+Dans articles.php on va ajouter input Prix achat et Prix vente et quand on ajoute un article il aura son prix en meme temps mais input de Prix vente sera fixer 00 au car je ne vais rien mettre, et on réajuster la table; je veux voir Prix achat et Prix vente dans table dans articles.php sans changer le système
+
+maintenant on reprendre tous les calcules d'avant, je veux que dans vente.php, avant de vendre des articles il faut que la vente fouille dans magasin.php, c'est à dire que grâce au stocks restant magasin précisément article de tous les catégories je veux dire que vente va regarder dans magasin grâce au stock restant de chaque catégorie donc vente si un article qui est dans magasin est zéro la vente n'aura par lieu (Matières Premières, Produits Finis, Boutique et Autres), mais si il y a le nombre demander on peu vendre((Matières Premières, Produits Finis, Boutique et Autres) sans changer le système
+
+maintenant je veux que articles.php lorsqu'on ajoute prix_vente je verrai ça dans vente.php présicément Prix. Donc dans vente.php input(Prix) deviendra une select -- prix -- qui va reccupérer le prix_vente depuis articles.php grâce au article selectionner dans vente.php. C'est à dire lorsque je selectionne Matières Premières et je selectionne Levure dans select prix je doit trouver le prix ajouter depuis article, quand je selectionne Produits finis et je selectionne Pain dans select prix je doit trouver le prix ajouter depuis article, quand je selectionne Boutique et je selectionne Cahier dans select prix je doit trouver le prix ajouter depuis article, quand je selectionne Autres et je selectionne Torchon dans select prix je doit trouver le prix ajouter depuis article sans changer le système
+
+maintenant je veux que dans magasin.php precisement dans Matières Premières, "Vous êtes dans Matières Premières" reste fixe quand j'entre dans la page trouver ca la sans charger la page cliquer sur quelque chose que se sois sans changer le système 
+
+maintenant je veux que dans vente.php si veux vendre, vente.php dois regarder dans magasin.php grace au stock restant de chaque catégorie (Matières Premières, Produits Finis, Boutique et Autres) ce qui veux dire que si il y a levure 50 dans magasin et puis je vente 9 ça dois faire moin dans magasin ce qui va donner 41 stock restant dans Matières Premières dans magasin.php, si il y a Pain 71 dans magasin et puis je vente 1 ça dois faire moin dans magasin ce qui va donner 70 stock restant dans Produits Finis dans magasin.php, si il y a Cahier 7 dans magasin et puis je vente 2 ça dois faire moin dans magasin ce qui va donner 5 stock restant dans Boutique dans magasin.php, si il y a Torchon 29 dans magasin et puis je vente 4 ça dois faire moin dans magasin ce qui va donner 25 stock restant dans Boutique  dans magasin.php
+
+
+maintenant je veux que dans sortie.php si on veux faire sortir , sortie.php dois regarder dans magasin.php grace au stock restant de chaque catégorie (Matières Premières, Produits Finis, Boutique et Autres) ce qui veux dire que si il y a levure 50 dans magasin et puis si je faire sortie 9 ça dois faire moin dans magasin ce qui va donner 41 stock restant dans Matières Premières dans magasin.php, si il y a Pain 71 dans magasin et puis si je faire sortie 1 ça dois faire moin dans magasin ce qui va donner 70 stock restant dans Produits Finis dans magasin.php, si il y a Cahier 7 dans magasin et puis si je faire sortie 2 ça dois faire moin dans magasin ce qui va donner 5 stock restant dans Boutique dans magasin.php, si il y a Torchon 29 dans magasin et puis si je faire sortie 4 ça dois faire moin dans magasin ce qui va donner 25 stock restant dans Boutique  dans magasin.php
+
+
+maintenant je veux que dans produits.php si on veux faire sortir , produits.php dois ajouter dans magasin.php grace au stock restant de chaque catégorie (Produits Finis) ce qui veux dire que si il y a Pain 50 dans magasin et puis si je faire production 9 ça va s'ajouter dans magasin ce qui va donner 50 stock restant dans Produits Finis dans magasin.php, donc si j'ajoute une une prodution dois s'ajouter stock restant dans magasin.php sans changer le système
+
+dans au niveau du prix
+dans vente.php pourquoi ça met ce message ''❌ Stock insuffisant ! Disponible'' et quand je met clic sur ok je vois une page blanche, je veux que quand faire une vente et ce message ''❌ Stock insuffisant ! Disponible'' apparait et je clic ur ok ça doit me ramener sur la page de vente sans confirmer la vente. sans changer le système 
+
+dans vente.php au niveau de prix 500,00je ne veux pas voir ça ,00 il je veux voir que le chiffre 500 sans changer le système 
+
+normalement dans vente.php  ça devrait mettre ce message ''❌ Stock insuffisant ! Disponible'' quand le stock restant est a 0 quand quand la quantité de vente est plus que ce qui qui est en stock dans magasin.php ça devrait mettre ce message ''❌ Stock insuffisant ! Disponible'' et m'annocer le stock restant de l'article concerner. sans changer le système
+
+
+
+//modifier et refaire
+maintenant on va faire en sorte que vente.php quand on vend et supprime ou modifier la quantité ça doit refaire le calacul dans magasin.php c'est à dire que quand je vend et je supprime, la quantité devrait revenir dans magasin stock restant exemple catégorie (Matières Premières, Produits Finis, Boutique et Autres) ce qui veux dire que si il y a levure 50 dans magasin et je vend 10 ou 20 ou 1 et je les supprime mon stock restant devrais revenir à 50 et quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin dans Matières Premières dans magasin.php, si il y a Pain 71 dans magasin et puis je vend 5 ou 1 ou 3 et je les supprime mon stock restant devrais revenir à 71 et quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin dans Produits Finis dans magasin.php, si il y a Cahier 7 dans magasin et puis je vend 2 ou 3 ou 1 et je les supprime mon stock restant devrais revenir à 7 et quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin dans Boutique dans magasin.php, si il y a Torchon 29 dans magasin et puis je vend 11 ou 8 ou 5 et je les supprime mon stock restant devrais revenir à 29 et quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin dans Boutique
+
+quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin
+quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin
+quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin
+quand on faire modification si c'est augmentation qui été faire ça doit s'ajouter et si c'est moin ça doit faire moin
+
+dans entree.php si on veux faire entrée dois regarder dans magasin.php grace au stock restant de chaque catégorie (Matières Premières, Produits Finis, Boutique et Autres) ce qui va se passer ici est que si j'ajoute levure 50 dans magasin et  je dois trouver ça  dans magasin ce qui va donner 50 stock restant dans Matières Premières dans magasin.php, si j'ajoute Pain 71 dans magasin et je dois trouver ça dans magasin ce qui va donner 71 stock restant dans Produits Finis dans magasin.php, si j'ajoute Cahier 7 dans magasin et  je dois trouver ça  dans magasin ce qui va donner 7 stock restant dans Boutique dans magasin.php, si j'ajoute Torchon 29 dans magasin et  je dois trouver ça  dans magasin ce qui va donner 29 stock restant dans Boutique  dans magasin.php; donc dans sortie.php il aura pas d'ajout dans sortie sans changer système
+
+
+dans produits.php si on faire production ça dois plus(+) au stock restant dans magasin.php grâce au stock restant de catégorie (Produits Finis) c'est à dire si je fait une production ou si je produis Pain 71 et dans magasin il avait 15 ça dois fais plus(+) au stock restant Produits Finis, ce qui donnera par exemple 86 stock restant dans Produits Finis dans magasin.php sans changer système
+
+
+dans vente.php au niveau de table pourquoi quand je choisir  catégorie Produits Finis dans le formulaire et je fais ajouter ça me met Matières Premières au niveau de table
+c'est à dire que quand je catégorie et si je choisis Matières Premières et quand je fais ajouter je doit trouver ça au niveau de table précisement colonne catégorie au niveau de la table, si je choisis Produits Finiset quand je fais ajouter je doit trouver ça au niveau de table précisement colonne catégorie au niveau de la table , si je choisis Boutiqueet quand je fais ajouter je doit trouver ça au niveau de table précisement colonne catégorie au niveau de la table  et si je choisis Autreset quand je fais ajouter je doit trouver ça au niveau de table précisement colonne catégorie au niveau de la table sans changer le système
+
+
+je veux quand on faire des entrées  dans la page entree.php on va retrouver dans la page de magasin.php précisément dans Matières Premières, Produits Finis, Boutique et Autres mais dans Produits Finis quand je fais entree ça ne marche pas ça reste toujours 0 Stock Restant, ça va prendre en compte le nom de article pour ajouté la quantité  en respectant le nom de chaque Produits Finis,  sans changer le système
+
+dans usage.php au niveau de action quand je clic sur modifier ça va doit ouvrir une fenêtre comme dans articles.php <!-- Modal Tailwind --> pour pourvoir faire modification , c'est à dire dans usage.php normalement ça ouvert une petite fenêtre pour que je pusse modifier sans changer le système
+
+dans entree.php on va effacer modifier_entree.php donc si je  clique sur Modifier, ça ouvre une fenêtre (modal Tailwind) et clique sur enregister ça dois modifier sans changer le système
+
+dans corbeille.php au niveau de action quand je clic sur modifier ça va doit ouvrir une fenêtre comme dans articles.php <!-- Modal Tailwind --> pour pourvoir faire modification , c'est à dire dans corbeille.php normalement ça ouvert une petite fenêtre pour que je pusse modifier et  on va effacer corbeille_edit.php donc si je  clique sur Modifier, ça ouvre une fenêtre (modal Tailwind) et clique sur enregister ça dois modifier sans changer le système
+
+dans articles.php je ne veux pas voir 500,00 lors de modification au niveau <!-- Modal Tailwind --> c'est à dire un nombre décimaux ca sera par exemple 500 sans changer le système
+
+//prix
+'".intval($row['prix'])."',
+'{$row['prix']}',
+
+document.getElementById("edit_prix").value = parseInt(prix);
+
+function cleanNumber(val){
+    if(val === null || val === undefined) return 0;
+
+    // Convertir en nombre
+    let num = parseFloat(val);
+
+    // Si NaN → retourner 0
+    if(isNaN(num)) return 0;
+
+    // Supprimer les décimales inutiles
+    return Number.isInteger(num) ? num : num;
+}
+
+function openEdit(id, nom, cat, seuil, prixAchat, prixVente){
+
+    edit_id.value = id;
+    edit_nom.value = nom;
+    edit_categorie.value = cat;
+    edit_seuil.value = cleanNumber(seuil);
+
+    edit_prix_achat.value = cleanNumber(prixAchat);
+    edit_prix_vente.value = cleanNumber(prixVente);
+
+    editModal.classList.remove("hidden");
+}
+
+dans produits.php si on  produit ça dois faire plus(+) au stock restant  en regardant le nom de l'article dans magasin.php precisement  Produits Finis C'est dire qu'on ajouter de  du nom de Pain si c'est Pain 25 ajouter par entree.php qui est dans magasin.php et dans produits.php on a produit Pain 30 ça doit à 25, donc ce qui veux dit que ça faira 25 + 30 = 55 stock restant sans changer le système
+
+
+Dans produits.php au niveau de action, je veux que quand je clique sur supprimer ça dois supprimer  sans changer le système
+
+maintenant je veux que dans usage.php si veux faire usage, usage.php dois regarder dans magasin.php grace au stock restant de chaque catégorie (Matières Premières, Produits Finis, Boutique et Autres) ce qui veux dire que si il y a levure 50 dans magasin et puis je usage 9 ça dois faire moin dans magasin ce qui va donner 41 stock restant dans Matières Premières dans magasin.php, si il y a Pain 71 dans magasin et puis je usage 1 ça dois faire moin dans magasin ce qui va donner 70 stock restant dans Produits Finis dans magasin.php, si il y a Cahier 7 dans magasin et puis je usage 2 ça dois faire moin dans magasin ce qui va donner 5 stock restant dans Boutique dans magasin.php, si il y a Torchon 29 dans magasin et puis je usage 4 ça dois faire moin dans magasin ce qui va donner 25 stock restant dans Boutique  dans magasin.php sans chnger le système
+
+
+maintenant je veux que dans corbeille.php si veux faire corbeille, corbeille.php dois regarder dans magasin.php grace au stock restant de chaque catégorie (Matières Premières, Boutique et Autres) ce qui veux dire que si il y a levure 50 dans magasin et puis dans corbeille 9 ça dois faire moins dans magasin ce qui va donner 41 stock restant dans Matières Premières dans magasin.php, si il y a Cahier 7 dans magasin et puis dans corbeille 2 ça dois faire moin dans magasin ce qui va donner 5 stock restant dans Boutique dans magasin.php, si il y a Torchon 29 dans magasin et puis dans corbeille 4 ça dois faire moin dans magasin ce qui va donner 25 stock restant dans Boutique  dans magasin.php sans changer le système
+
+
+dans corbeille.php, nous allons ajouter input quantité et  dans table sans changer le système 
+
+
+// ajouter un table
+ALTER TABLE corbeille ADD quantite INT DEFAULT 1;
+
+
+
+///////
+
+je veux que la page de dashoard soit responsive et  vente
+
+
+
+Dans personnels.php on va ajouter un bouton qui va rester en haut de la table qui 
+sera nommer Ajouter utilisateur qui va permettre aux utilisateurs qui vont de se 
+connecter au plateforme grâce à leurs adresse email et le mot de passe parce qu'on va 
+leurs limité accès donc il aura une option qui va nous permettra d'interdit dans une 
+page plusieurs il faute qu'on leurs donne accès d'abord si c'est un utilisateurs pour
+qu'il pusse entrée dans pas exemple dans la page partenaires.php, vente.php ou 
+personnels.php, rapport.php sortie.php, produits.php, parametres.php, usage.php, 
+partenaires.php, magasin.php, corbeille.php, entree.php,  on doit l'autoritser lors 
+de l'ajout. quant on clique sur Ajouter utilisateur ça va faire apparaitre une 
+fenêtre bien désignaler styler, dans la fenêtre il aura Nom, Prénom, Email, 
+Mot de passe, répéter mot de passe, Ajouter photo et bouton confirmer; quand on 
+clique sur le bouton confirmer ça va envoyer un code dans mon 
+E-mail: gilthegodawo@gmail.com, grâce à ce code là je peux confirmer le nouveau 
+utilisateur grace son propre email lors de l'ajout ce qui veux dit que le code ne 
+sera pas envoyer sur email d'utilisateur mais sur le email de l'administrateur qui 
+est gilthegod@gmail.com donc il aura un input pour le code qui sera envoyer dans mon 
+email a chaque fois si un nouveau utilisateur. Dans la base de donnée j'ai de compte
+pour l'adminstrateur qui est Textes complets
+id
+nom
+email
+motdepasse
+role
+photo
+cree_par
+date_creation
+
+Éditer Éditer
+Copier Copier
+Supprimer Supprimer
+1
+SAWO Marius
+mariussawo@gmail.com
+$2y$10$6DWwBVrbXBwzWItZlmVx0eLLjA0ZBF0MLS67OAnPW1w...
+admin
+6a108775ce216.jpg
+NULL
+2026-05-22 18:42:29
+ sans changer le système
+
+//phpmailer
+telecharger composer puis taper composer --version
+
+cd C:\wamp64\www\bg
+composer require phpmailer/phpmailer
+
+
+Dans personnels.php on va ajouter un bouton qui va rester en haut de la table qui 
+sera nommer Ajouter utilisateur qui va permettre aux utilisateurs qui vont de se 
+connecter au plateforme grâce à leurs adresse mail et le mot de passe parce qu'on va 
+leurs limité accès donc il aura une option qui va nous permettra d'interdit dans une 
+page plusieurs il faute qu'on leurs accès d'abord si c'est un utilisateurs pour qu'il
+pusse entrée dans pas exemple dans la page partenaires.php, vente.php ou 
+personnels.php, rapport.php sortie.php, produits.php, parametres.php, usage.php, 
+partenaires.php, magasin.php, on doit l'autoritser lors de l'ajout. quant on clique 
+sur Ajouter utilisateur ça va faire apparaitre une fenêtre bien désignaler styler, 
+dans la fenêtre il aura Nom, Prénom, Email, Mot de passe, répéter mot de passe, 
+Ajouter photo et bouton confirmer; quand on clique sur le bouton confirmer ça va 
+envoyer un code dans mon E-mail mariussawo@gmail.com, grâce à ce code la je peux 
+confirmer le nouveau utilisateur grace son email ce qui veux dit que le code ne 
+sera pas envoyer sur email d'utilisateur mais sur le email de l'administrateur qui 
+est mariussawo@gmail.com donc il aura un input pour le code qui sera envoyer dans 
+mon email a chaque fois si un nouveau utilisateur sans changer le système
+
+uand on clique sur le bouton confirmer ça va 
+envoyer un code dans mon E-mail mariussawo@gmail.com, grâce à ce code la je peux 
+confirmer le nouveau utilisateur grace son email ce qui veux dit que le code ne 
+sera pas envoyer sur email d'utilisateur mais sur le email de l'administrateur qui 
+est mariussawo@gmail.com donc il aura un input pour le code qui sera envoyer dans 
+mon email a chaque fois si un nouveau utilisateur sans changer le système
+
+je veux quand on clique sur le bouton confirmer ça va  
+envoyer un code dans mon E-mail mariussawo@gmail.com, donc  ouvrir une fenêtre pour mettre le code de validation et grâce à ce code la je peux  
+confirmer le nouveau utilisateur sans le code de validation le con ne sera pas créer grâce son email ce qui veux dit que le code ne  
+sera pas envoyer sur email d'utilisateur mais sur le email de l'administrateur qui 
+est mariussawo@gmail.com donc il aura un input pour le code qui sera envoyer dans 
+mon email a chaque fois si un nouveau utilisateur sans changer 
+le système
+
+dans  personnels.php si met le code envoyer par email de l'administrateur et je valide ça met Code invalide ou expiré ajouter_utilisateur.php
+
+DELETE FROM codes_admin_validation;
+
+Maintenant dans personnels.php précisément dans MODAL RESPONSIVE je veux que les deux mot de passe sois 
+identique avant qu'on valide 
+
+Maintenant dans personnels.php précisément dans MODAL RESPONSIVE je veux que les deux
+mot de passe sois identique  avant  valide et il faut que lors de remplissage de mot
+de passe ça va apparaitre un qui sera en rouge quand le mode de passe est trop court 
+et quand le passe un peu plus long ça va se changer en couleur verte
+
+
+//////////// dans la base de donnée annuler nombre à virgule
+ALTER TABLE articles 
+ADD prix_achat INT DEFAULT 0,
+ADD prix_vente INT DEFAULT 0;
+
+ALTER TABLE articles 
+MODIFY prix_achat INT DEFAULT 0,
+MODIFY prix_vente INT DEFAULT 0;
+
+
+//////
+Maintenant dans personnels.php précisément dans MODAL RESPONSIVE je veux que quand 
+je finis le remplissage des coordonnées lors des des ajout des utilisateur il faux 
+qu'on ne voir les information dans les input c'est à dire je ne veux plus vois les 
+information apres confirmation, sans changer le système 
+
+
+Dans personnels.php précisément dans MODAL RESPONSIVE je veux que quand je sélectionne la case  au niveau de Permissions 
+d'accès dashboard.php, partenaires.php, vente.php, personnels.php, rapport.php, sortie.php, produits.php, 
+parametres.php, usage.php, magasin.php par exemple si je sélectionne dashboard.php, ou partenaires.php ou vente.php ou 
+bien d'autre; c'est dans ça l'utilisateur ajouter fera ces opération
+
+Dans personnels.php précisément dans MODAL RESPONSIVE je veux que quand je sélectionne la case  au niveau de Permissions 
+d'accès  : dashboard.php, partenaires.php, vente.php, personnels.php, rapport.php, sortie.php, produits.php, 
+parametres.php, usage.php, magasin.php par exemple si je sélectionne dashboard.php, ou partenaires.php ou vente.php ou 
+bien d'autre pour bien quand sélectionne plusieurs page à la fois ou encore Donner accès total c'est à dire que quand 
+je sélectionne ou coché la page que   l'utilisateur aura accès et dans donc c'est dans ça ce dernier peux travailler 
+dons les autres pages non coché aura message qui sera accès refuser dans ça l'utilisateur ajouter donc  les pages non 
+sélectionner sera invisible pour utilisateur ajouter sans changer le système
+
+dans  inscription.php je veux qu'on ajoute input (répété mot de passe) et que les deux doit être identique avant de 
+valider donc page nous servira à créer un compte  administrateurs et aura accès à toutes les pages ce qui veux que seule 
+les administrateurs aurons le droit d'ajouter des utilisateurs, rien que les administrateurs dans la page de 
+personnels.php sans changer le système
+
+Cest toujours ⛔ Accès refusé
+Vous n'avez pas la permission d'accéder à cette page. maintenant nous allons fait en sorte 
+que regarder le rôle de administrateur pour donne accès "dashboard.php",
+"partenaires.php", "vente.php", "personnels.php", "rapport.php", "sortie.php", 
+"produits.php", "parametres.php", "usage.php", "magasin.php", "corbeille.php", 
+"entree.php", "articles.php", "unite.php", "bilan.php" sans changer le système 
+
+Grace a la page inscription.php nous allons creer une table dans la base de donée qu'on va nommée 
+administrateur ce qui veux dire que si on veux creer des administrateurs c'est la table là qui va gérer les 
+administrateurs donc depuis inscription.php rien ne sera plus envoyer dans la table utilisateurs et avant la validation 
+il aura un qui sera envoyer par email mariussawo@gmail.com je veux dire que ouvrir une fenêtre pour mettre le code de 
+validation et grâce à ce code la je peux confirmer le nouveau administrateurs sans le code de validation le code ne sera 
+pas créer grâce son email ce qui veux dit que le code ne  sera pas envoyer sur email d'administrateurs mais sur le email
+de l'administrateur qui est mariussawo@gmail.com donc il aura un input pour le code qui sera envoyer dans 
+mon email a chaque fois si il y un nouveau administrateurs sans changer le système
+
+inscription.php on va ajouter un bouton qui va rester en haut de la table qui 
+sera nommer Ajouter administrateur qui va permettre aux administrateurs qui vont de se 
+connecter au plateforme grâce à leurs adresse mail et le mot de passe ils aurons acces tolal 
+on doit l'autoritser lors de l'inscription et lorsqu'on clique sur le bouton s'inscrire ça va envoyer un code dans mon
+E-mail mariussawo@gmail.com, grâce à ce code la je peux confirmer le nouveau administrateur grace son email ce qui veux 
+dit que le code ne sera pas envoyer sur email le nouveau administrateur mais sur le E-mail qui est mariussawo@gmail.com, donc il aura 
+un input pour le code qui sera envoyer dans mon email a chaque fois si un nouveau administrateur pour valider sans changer le système
+
+
+on va fait en sorte que index.php avant de se connecter ca va faire des recherches dans la table utilisateurs et le table
+administrateurs  avant de donner l'accès pour trouver les informations
+
+je veux que quand je me connecte avec un autre admin je vais voir tous les informations du profil
+comme le montre l'image dans la base de donné c'est à dire quand je me connecte avec les de la table administrateur je ne
+voir pas information qui sont sur le profil de l'image mains quand je me connecte avec les information de la table 
+utilisateurs je vois les information  sans changer le système
+
+$utilisateur_id = $_SESSION['utilisateur_id'];
+
+$user = null;
+
+// Recherche dans utilisateurs
+$stmt = $conn->prepare("
+    SELECT nom, role, photo
+    FROM utilisateurs
+    WHERE id = ?
+");
+$stmt->bind_param("i", $utilisateur_id);
+$stmt->execute();
+
+$user = $stmt->get_result()->fetch_assoc();
+
+// Si non trouvé → recherche dans administrateur
+if (!$user) {
+
+    $stmt = $conn->prepare("
+        SELECT nom, role, photo
+        FROM administrateur
+        WHERE id = ?
+    ");
+    $stmt->bind_param("i", $utilisateur_id);
+    $stmt->execute();
+
+    $user = $stmt->get_result()->fetch_assoc();
+}
+
+$userPhoto = !empty($user['photo'])
+    ? "uploads/" . $user['photo']
+    : "assets/logo.png";
+🔐 page login ultra moderne (comme Facebook / Instagram)
+💎 dashboard admin premium
+📊 animations chart + statistiques
+🧠 système de sécurité anti brute force
+
+🔐 Animation de chargement bouton
+👁️ Voir/masquer mot de passe
+🚨 affichage erreurs stylé (toast)
+📩 page success après modification
+
+🔐 limitation de tentatives (anti brute force)
+🔁 régénération automatique du code
+📩 affichage stylé des erreurs
+🔥 sécurité renforcée complète type production
+
+⏱️ compte à rebours en temps réel
+🔁 renvoyer code automatique
+🔒 blocage après 3 essais
+📩 notification admin automatique
+🧹 nettoyage auto des sessions expirées
+
+Dans personnels.php pé=récisement dans modal responsive au niveau de Permissions d'accès on vas ajouter usage.php, 
+unite.php, articles.php sans changer le système 
+
+Dans personnels.php précisement dans modal responsive au niveau de Permissions d'accès 
+
+Dans personnels.php précisément dans modal responsive au niveau de Permissions d'accès quand je sélectionne la case  au 
+niveau de Permissions d'accès  : dashboard.php, partenaires.php, vente.php, personnels.php, rapport.php, sortie.php, 
+produits.php, parametres.php, usage.php, magasin.php, usage.php, unite.php et articles.php  par exemple si je sélectionne
+dashboard.php, ou partenaires.php ou vente.php ou personnels.php ou rapport.php ou sortie.php ou produits.php ou 
+parametres.php ou bien je selectionne plusieurs comme mon choix usage.php et magasin.php, usage.php et unite.php ou 
+encore  articles.php bien d'autre  quand sélectionne plusieurs page à la fois ou encore Donner accès total c'est à dire 
+que quand à je sélectionne ou coché la page que  l'utilisateur doit y avoir accès pour faire son travail dons les 
+autres pages non coché aura message qui sera accès refuser dans ça l'utilisateur ajouter donc  les pages non 
+sélectionner sera invisible pour utilisateurs ajouter sans changer le système
+
+Dans index.php, veux que quand je me connecte avec admin ou utilisateur et administrateur ou utilisateurs on oublier 
+le mot de passe, ils vont pouvoir reintialiser le mot de passe donc index.php nous allons un mot qui dira : 
+oublié mot de passe ?, et qaund on va cliquer sur "oublié mot de passe ?" ça fera apparaitre une fenêtre 
+de changement de mot de passe dans la fenêtre Nouveau mot de passe et Confirmer nouveau mot de passe puis Bouton validerquand on clique sur 
+valider ça va envoyer un dans son e-mail c'est à dire quand si la personne oublie le mot de passe de son compte ce 
+dernier peux réintialiser son compte que ça sois administrateur ou utilisateurs sans le système 
+
+ici je veux que le code de réinitialisation sois envoyer adresse mail de la personnel qui veux faire 
+réinitialisation et non envoyer le code de verifcation sur le mail de l'administrateurs qui est 
+mariussawo@gmail.com c'est à dire que le compte avec lequel la personne se connecte au plateforme  
+utilise sur dans la base de donné sans changer le système 
+
+////////////// verification de demande
+echo "Email trouvé : " . $email;
+exit;
+
