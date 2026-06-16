@@ -93,11 +93,13 @@ if(isset($_FILES['photo']) && $_FILES['photo']['error'] == 0){
                     $mail->SMTPSecure = 'tls';
                     $mail->Port = 587;
 
-                    $mail->setFrom('mariussawo@gmail.com', 'Boulangerie Admin');
+                    $mail->setFrom('mariussawo@gmail.com', 'Logiciel ETIM-Bénin');
                     $mail->addAddress('mariussawo@gmail.com');
 
                     $mail->isHTML(true);
-                    $mail->Subject = "Code validation admin";
+                    $mail->CharSet = 'UTF-8';
+                    $mail->Encoding = 'base64';
+                    $mail->Subject = "Code validation administrateur";
 
                     $mail->Body = "
         <h3>Code de validation</h3>

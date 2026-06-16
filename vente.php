@@ -14,7 +14,11 @@ $conn->set_charset("utf8");
 
 function autoriser($page, $user_id, $conn){
 
-    // 🔥 Vérifier le rôle
+    // Admin = accès total
+    if (isset($_SESSION['type_compte']) && $_SESSION['type_compte'] === 'admin') {
+        return true;
+    }
+
     $stmtRole = $conn->prepare("
         SELECT role
         FROM utilisateurs
@@ -28,12 +32,10 @@ function autoriser($page, $user_id, $conn){
 
     $role = strtolower(trim($user['role'] ?? ''));
 
-    // ✅ Admin = accès total
     if($role === 'administrateur'){
         return true;
     }
 
-    // 🔒 Permissions normales
     $stmt = $conn->prepare("
         SELECT id
         FROM permissions
@@ -45,10 +47,7 @@ function autoriser($page, $user_id, $conn){
     $stmt->bind_param("is", $user_id, $page);
     $stmt->execute();
 
-    $res = $stmt->get_result();
-
-    if($res->num_rows == 0){
-
+    if($stmt->get_result()->num_rows == 0){
         header("Location: dashboard.php?error=access_denied");
         exit();
     }
@@ -71,7 +70,8 @@ if (!isset($_SESSION['utilisateur_id'])) {
 $utilisateur_id = intval($_SESSION['utilisateur_id']);
 
 
-$page = basename(__FILE__);
+$page = basename($_SERVER['PHP_SELF']);
+
 autoriser($page, $utilisateur_id, $conn);
 
 /* =========================

@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once 'verifier_permission.php';
 
 if (!isset($_SESSION['utilisateur_id'])) {
     header("Location: index.php");
@@ -98,11 +99,24 @@ $paramData = $conn->query("SELECT * FROM parametres WHERE id=1")->fetch_assoc();
 
                     if(move_uploaded_file($file['tmp_name'], $path)){
 
-                        $stmt = $conn->prepare("UPDATE parametres SET slider$i=? WHERE id=1");
-                        $stmt->bind_param("s",$newName);
-                        $stmt->execute();
+    $colonne = "slider" . $i;
 
-                    }
+    // Vérifie si la colonne existe
+    $check = $conn->query("SHOW COLUMNS FROM parametres LIKE '$colonne'");
+
+    if ($check->num_rows > 0) {
+
+        $stmt = $conn->prepare("UPDATE parametres SET $colonne=? WHERE id=1");
+        $stmt->bind_param("s", $newName);
+        $stmt->execute();
+
+    } else {
+
+        $error = "La colonne $colonne n'existe pas dans la table parametres.";
+
+    }
+
+}
 
                 } else {
                     $error = "Format non supporté pour le slide $i";

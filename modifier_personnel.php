@@ -17,7 +17,14 @@ if (!isset($_GET['id'])) {
 }
 
 $id = intval($_GET['id']);
-$res = $conn->prepare("SELECT nom, email, role, photo FROM utilisateurs WHERE id=?");
+
+$type = $_GET['type'] ?? 'user';
+
+$table = ($type === 'admin')
+    ? 'administrateur'
+    : 'utilisateurs';
+
+$res = $conn->prepare("SELECT nom, email, role, photo FROM $table WHERE id=?");
 $res->bind_param("i", $id);
 $res->execute();
 $personnel = $res->get_result()->fetch_assoc();
@@ -35,25 +42,56 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     $email = trim($_POST['email'] ?? '');
     $role = trim($_POST['role'] ?? '');
 
-    if ($nom && $email && $role) {
+    if (!empty($nom) && !empty($email) && !empty($role)) {
 
         $photo = $personnel['photo'];
 
-        if (isset($_FILES['photo']) && $_FILES['photo']['error'] === 0) {
-            $ext = pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION);
-            $nouveauNom = "user_".$id."_".time().".".$ext;
-            move_uploaded_file($_FILES['photo']['tmp_name'], "uploads/".$nouveauNom);
-            $photo = $nouveauNom;
-        }
+        if (!empty($_FILES['photo']['name']) && $_FILES['photo']['error'] === 0) {
 
-        $stmt = $conn->prepare("UPDATE utilisateurs SET nom=?, email=?, role=?, photo=? WHERE id=?");
+            $ext = strtolower(pathinfo($_FILES['photo']['name'], PATHINFO_EXTENSION));
+            $allowedExt = ['jpg','jpeg','png','webp'];
+
+            if (in_array($ext, $allowedExt)) {
+
+                $nouveauNom = "personnel_".$id."_".time().".".$ext;
+                move_uploaded_file($_FILES['photo']['tmp_name'], "uploads/".$nouveauNom);
+
+                // supprimer ancienne photo
+                if ($photo && file_exists("uploads/".$photo)) {
+                    unlink("uploads/".$photo);
+                }
+
+                $photo = $nouveauNom;
+            }
+        }
+echo "<pre>";
+echo "Nom : ".$nom."<br>";
+echo "Email : ".$email."<br>";
+echo "Role : ".$role."<br>";
+echo "Table : ".$table."<br>";
+echo "ID : ".$id."<br>";
+echo "</pre>";
+
+        $stmt = $conn->prepare("UPDATE $table SET nom=?, email=?, role=?, photo=? WHERE id=?");
         $stmt->bind_param("ssssi", $nom, $email, $role, $photo, $id);
-
         if ($stmt->execute()) {
-            $message = "<p class='text-green-600'>Personnel modifié avec succès !</p>";
-        }
 
-        $stmt->close();
+    $message = "<p class='text-green-600'>Personnel modifié avec succès !</p>";
+
+    // Recharger les nouvelles données
+    $res = $conn->prepare("SELECT nom, email, role, photo FROM $table WHERE id=?");
+    $res->bind_param("i", $id);
+    $res->execute();
+    $personnel = $res->get_result()->fetch_assoc();
+    $res->close();
+
+} else {
+
+    echo "Erreur SQL : " . $stmt->error;
+
+}
+
+$stmt->close();
     }
 }
 ?>
@@ -70,7 +108,12 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
 <div class="bg-white p-6 rounded shadow w-full max-w-md">
 <h2 class="text-2xl font-semibold mb-4">Modifier le personnel</h2>
-
+<pre>
+ID : <?= $id ?>
+TYPE : <?= $type ?>
+TABLE : <?= $table ?>
+ROLE ACTUEL : <?= htmlspecialchars($personnel['role']) ?>
+</pre>
 <form method="POST" enctype="multipart/form-data" class="space-y-4">
     <div>
         <label class="block text-sm font-medium">Nom</label>
@@ -81,9 +124,17 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         <input type="email" name="email" value="<?= htmlspecialchars($personnel['email']) ?>" class="w-full border px-3 py-2 rounded" required>
     </div>
     <div>
-        <label class="block text-sm font-medium">Rôle</label>
-        <input type="text" name="role" value="<?= htmlspecialchars($personnel['role']) ?>" class="w-full border px-3 py-2 rounded" required>
-    </div>
+    <label class="block text-sm font-medium">Rôle</label>
+
+    <input type="text"
+        value="<?= htmlspecialchars($personnel['role']) ?>"
+        class="w-full border px-3 py-2 rounded bg-gray-100 text-gray-600 cursor-not-allowed"
+        readonly>
+
+    <input type="hidden"
+        name="role"
+        value="<?= htmlspecialchars($personnel['role']) ?>">
+</div>
     <div>
         <label class="block text-sm font-medium">Photo</label>
         <input type="file" name="photo" class="w-full border px-3 py-2 rounded">

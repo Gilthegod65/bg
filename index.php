@@ -1,11 +1,13 @@
 <?php
 session_start();
-
+date_default_timezone_set('Africa/Porto-Novo');
 // --- Connexion à la base de données ---
 $host = "localhost";
 $user = "root";
 $pass = "";
 $dbname = "boulangerie";
+
+
 
 $conn = new mysqli($host, $user, $pass, $dbname);
 
@@ -141,26 +143,25 @@ $conn->close();
 
         <form action="" method="POST" class="space-y-4">
             <div>
-                <label class="block text-sm font-medium text-gray-700">Adresse e-mail</label>
-                <input type="email" name="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                <label class="block text-sm font-medium text-gray-700" >Adresse e-mail</label>
+                <input type="email" name="email" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Entrez votre adresse e-mail" required>
             </div>
 
             <div>
                 <label class="block text-sm font-medium text-gray-700">Mot de passe</label>
-                <input type="password" name="motdepasse" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" required>
+                <input type="password" name="motdepasse" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="Entrez votre mot de passe" required>
             </div>
 
             <button type="submit" class="w-full bg-amber-600 text-white py-2 rounded-lg hover:bg-amber-700 transition">
                 Se connecter
             </button>
-
-            <p class="text-center mt-3">
-                <a href="#"
-                    onclick="document.getElementById('modalReset').classList.remove('hidden')"
-                    class="text-blue-600">
-                    Mot de passe oublié ?
-                </a>
-            </p>
+<div class="text-center mt-3">
+    <a href="#" onclick="ouvrirModal(); return false;"
+   class="text-amber-700 font-semibold hover:underline">
+    Mot de passe oublié ?
+</a>
+</div>
+            
         </form>
 
         <?= $message ?>
@@ -171,38 +172,53 @@ $conn->close();
         </p>
     </div>
 
-    <div id="modalReset"
-        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
 
-        <div class="bg-white p-6 rounded-lg w-96">
+    <!-- Modal Mot de passe oublié -->
+<div id="modalReset"
+     class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
 
-            <h2 class="text-xl font-bold mb-4">
-                Réinitialisation
-            </h2>
+    <div class="bg-white p-6 rounded-xl shadow-xl w-full max-w-md">
 
-            <form action="mot_de_passe_oublie.php" method="POST">
+        <h2 class="text-xl font-bold text-center mb-4">
+            Réinitialisation du mot de passe
+        </h2>
 
+        <form action="envoyer_code.php" method="POST">
+
+            <div class="mb-3">
+                <label>Email</label>
                 <input type="email"
-                    name="email"
-                    placeholder="Votre email"
-                    class="w-full border p-2 mb-3"
-                    required>
+                       name="email"
+                       class="w-full border rounded p-2"
+                       required>
+            </div>
 
-                <button type="submit"
-                    class="bg-amber-600 text-white px-4 py-2 rounded">
-                    Envoyer le code
-                </button>
-
-            </form>
-
-            <button
-                onclick="document.getElementById('modalReset').classList.add('hidden')"
-                class="mt-3 text-red-600">
-                Fermer
+            <button type="submit"
+                    class="w-full bg-amber-600 text-white p-2 rounded">
+                Envoyer le code
             </button>
 
-        </div>
+        </form>
+
+        <button
+            onclick="document.getElementById('modalReset').classList.add('hidden')"
+            class="mt-3 text-red-600">
+            Fermer
+        </button>
+
     </div>
+</div>
+
+
+<script>
+function ouvrirModal() {
+    document.getElementById('modalReset').classList.remove('hidden');
+}
+
+function fermerModal() {
+    document.getElementById('modalReset').classList.add('hidden');
+}
+</script>
 
 </body>
 

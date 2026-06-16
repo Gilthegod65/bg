@@ -617,6 +617,25 @@ que quand à je sélectionne ou coché la page que  l'utilisateur doit y avoir a
 autres pages non coché aura message qui sera accès refuser dans ça l'utilisateur ajouter donc  les pages non 
 sélectionner sera invisible pour utilisateurs ajouter sans changer le système
 
+Dans personnels.php précisément dans modal responsive au niveau de Permissions d'accès quand je sélectionne la case  au 
+
+niveau de Permissions d'accès  : dashboard.php, partenaires.php, vente.php, personnels.php, rapport.php, sortie.php,  produits.php, parametres.php, usage.php, magasin.php, unite.php, articles.php, corbeille.php, entree.php,  par exemple si je sélectionne 
+
+dashboard.php, ou partenaires.php ou vente.php ou personnels.php ou rapport.php ou sortie.php ou produits.php ou  parametres.php ou produits.php ou usage.php, ou magasin.php ou unite.php, articles.php ou corbeille.php ou entree.php ou bien je sélectionne plusieurs comme mon choix usage.php et magasin.php, usage.php et unite.php ou  
+
+encore  articles.php bien d'autre  quand sélectionne plusieurs page à la fois ou encore Donner accès total c'est à dire
+
+que quand à je sélectionne ou coché la page que  l'utilisateur doit y avoir accès pour faire son travail dons les 
+
+autres pages non coché aura message qui sera accès refuser dans ça l'utilisateur ajouter donc  les pages non 
+
+sélectionner sera invisible pour utilisateurs ajouter sans changer le système
+
+je constate que quand je me connecte avec un compte utilisateurs et puis je acces des pages que 
+j'avais choisi je constate que la usage.php, partenaires.php et parametres.php sont toujours o
+uvert je les ai pas donné accès ça devrais être ⛔ Accès refusé c'est quand je les donnes accès 
+que doit être corrige moi ça ouvert sans changer le système
+
 Dans index.php, veux que quand je me connecte avec admin ou utilisateur et administrateur ou utilisateurs on oublier 
 le mot de passe, ils vont pouvoir reintialiser le mot de passe donc index.php nous allons un mot qui dira : 
 oublié mot de passe ?, et qaund on va cliquer sur "oublié mot de passe ?" ça fera apparaitre une fenêtre 
@@ -633,3 +652,15 @@ utilise sur dans la base de donné sans changer le système
 echo "Email trouvé : " . $email;
 exit;
 
+
+dans la page de personnels.php, précisément dans modal responsive au niveau Rôle je veux qu'on 
+met utilisateur et ça sera fixer inchangé il aura plus un champ pour écrire sans changer le système
+
+dans la page de personnels.php, précisément dans Liste des personnels si jéfface ou 
+je modifie il n'y a pas daction c'est à dire que quand je clique sur supprimer ou 
+modifier ça ne supprimme même quand je clique sur modifier ne fonction pas sans changer le système 
+
+dans la page de personnels.php, précisément dans modal responsive au niveau Permissions d'accès 
+je veux qu'on met une phrase pour que la personne soit c'est à dire qu'on va indiquer ce qu'ils 
+doivent faire comme si il coche une case ça veux dire qu'ls donne accès si il ne coche pas il 
+n'aura pas accès sans changer le système

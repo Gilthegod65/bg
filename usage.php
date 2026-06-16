@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once 'verifier_permission.php';
+
 require_once 'config_site.php';
 if (!isset($_SESSION['utilisateur_id'])) {
     header("Location: index.php");

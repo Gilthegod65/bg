@@ -46,7 +46,7 @@ if(time() - $created > 3600){
             $message = "
             <p class='text-red-600 text-center'>
                 Trop de tentatives.
-            </p>";
+        </p>";
 
         } else {
 

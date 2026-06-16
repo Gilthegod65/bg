@@ -54,13 +54,17 @@ $userPhoto = $user['photo'] ? "uploads/" . $user['photo'] : "assets/logo.png";
 
 
 // Liste personnels
-$type = $_SESSION['type_compte'] ?? 'user';
+$administrateurs = $conn->query("
+    SELECT id, nom, email, role, photo
+    FROM administrateur
+    ORDER BY nom ASC
+");
 
-if ($type === 'admin') {
-    $personnels = $conn->query("SELECT id, nom, email, role, photo FROM administrateur");
-} else {
-    $personnels = $conn->query("SELECT id, nom, email, role, photo FROM utilisateurs");
-}
+$utilisateurs = $conn->query("
+    SELECT id, nom, email, role, photo
+    FROM utilisateurs
+    ORDER BY nom ASC
+");
 
 $conn->close();
 ?>
@@ -116,7 +120,7 @@ $conn->close();
             <table class="table-auto w-full text-left border-collapse">
                 <thead>
                     <tr class="bg-gray-200">
-                        <th class="px-4 py-2">ID</th>
+                        <th class="px-4 py-2">Type</th>
                         <th class="px-4 py-2">Nom</th>
                         <th class="px-4 py-2">Email</th>
                         <th class="px-4 py-2">Rôle</th>
@@ -125,12 +129,20 @@ $conn->close();
                     </tr>
                 </thead>
                 <tbody>
-                    <?php while ($row = $personnels->fetch_assoc()): ?>
+
+                    <!-- Administrateurs -->
+                    <?php while ($row = $administrateurs->fetch_assoc()): ?>
+
                         <tr class="border-t">
-                            <td class="px-4 py-2"><?= $row['id'] ?></td>
+                            <td class="px-4 py-2">
+                                <span class="bg-red-100 text-red-700 px-2 py-1 rounded">
+                                    Administrateur
+                                </span>
+                            </td>
                             <td class="px-4 py-2"><?= htmlspecialchars($row['nom']) ?></td>
                             <td class="px-4 py-2"><?= htmlspecialchars($row['email']) ?></td>
                             <td class="px-4 py-2"><?= htmlspecialchars($row['role']) ?></td>
+
                             <td class="px-4 py-2">
                                 <?php
                                 $photo = "assets/logo.png";
@@ -140,14 +152,73 @@ $conn->close();
                                 }
                                 ?>
 
-                                <img src="<?= $photo ?>" alt="photo" class="w-10 h-10 rounded-full object-cover">
+                                <img src="<?= $photo ?>" class="w-10 h-10 rounded-full object-cover">
                             </td>
+
                             <td class="px-4 py-2 flex gap-2">
-                                <a href="modifier_personnel.php?id=<?= $row['id'] ?>" class="px-2 py-1 bg-blue-600 text-white rounded hover:bg-blue-700">Modifier</a>
-                                <a href="supprimer_personnel.php?id=<?= $row['id'] ?>" class="px-2 py-1 bg-red-600 text-white rounded hover:bg-red-700" onclick="return confirm('Voulez-vous vraiment supprimer ce personnel ?');">Supprimer</a>
+                                <a href="modifier_personnel.php?id=<?= $row['id'] ?>&type=admin"
+                                    class="px-2 py-1 bg-blue-600 text-white rounded">
+                                    Modifier
+                                </a>
+
+                                <a href="supprimer_personnel.php?id=<?= $row['id'] ?>&type=admin"
+                                    class="px-2 py-1 bg-red-600 text-white rounded"
+                                    onclick="return confirm('Voulez-vous vraiment supprimer ce personnel ?');">
+                                    Supprimer
+                                </a>
                             </td>
                         </tr>
+
                     <?php endwhile; ?>
+
+                    <!-- Trait de séparation -->
+                    <tr>
+                        <td colspan="6" class="py-4">
+                            <hr class="border-2 border-amber-500">
+                        </td>
+                    </tr>
+
+                    <!-- Utilisateurs -->
+                    <?php while ($row = $utilisateurs->fetch_assoc()): ?>
+
+                        <tr class="border-t">
+                            <td class="px-4 py-2">
+                                <span class="bg-green-100 text-green-700 px-2 py-1 rounded">
+                                    Utilisateur
+                                </span>
+                            </td>
+                            <td class="px-4 py-2"><?= htmlspecialchars($row['nom']) ?></td>
+                            <td class="px-4 py-2"><?= htmlspecialchars($row['email']) ?></td>
+                            <td class="px-4 py-2"><?= htmlspecialchars($row['role']) ?></td>
+
+                            <td class="px-4 py-2">
+                                <?php
+                                $photo = "assets/logo.png";
+
+                                if (!empty($row['photo']) && file_exists("uploads/" . $row['photo'])) {
+                                    $photo = "uploads/" . $row['photo'];
+                                }
+                                ?>
+
+                                <img src="<?= $photo ?>" class="w-10 h-10 rounded-full object-cover">
+                            </td>
+
+                            <td class="px-4 py-2 flex gap-2">
+                                <a href="modifier_personnel.php?id=<?= $row['id'] ?>&type=user"
+                                    class="px-2 py-1 bg-blue-600 text-white rounded">
+                                    Modifier
+                                </a>
+
+                                <a href="supprimer_personnel.php?id=<?= $row['id'] ?>&type=user"
+                                    class="px-2 py-1 bg-red-600 text-white rounded"
+                                    onclick="return confirm('Voulez-vous vraiment supprimer ce personnel ?');">
+                                    Supprimer
+                                </a>
+                            </td>
+                        </tr>
+
+                    <?php endwhile; ?>
+
                 </tbody>
             </table>
         </div>
@@ -301,16 +372,11 @@ focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition
                             Rôle
                         </label>
 
-                        <select name="role"
-                            class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm
-focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" required>
-
-                            <option value="magasinier">Magasinier</option>
-                            <option value="vendeur">Vendeur</option>
-                            <option value="cuisinier">Cuisinier</option>
-                            <option value="ouvrier">Ouvrier</option>
-
-                        </select>
+                        <input type="text"
+                            name="role"
+                            value="Utilisateur"
+                            readonly
+                            class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm bg-gray-100 cursor-not-allowed text-gray-600">
                     </div>
 
                     <!-- PERMISSIONS -->
@@ -320,43 +386,54 @@ focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" required>
                             Permissions d'accès
                         </h3>
 
+                        <div class="mb-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <p class="text-sm text-gray-700">
+                                ✅ L'utilisateur aura accès aux pages que vous cocherez.
+                                <br>
+                                ❌ Si une page n'est pas cochée, l'utilisateur ne pourra pas l'ouvrir ni la consulter.
+                                <br>
+                                🔒 Chaque case cochée, accorde l'autorisation complète à l'utilisateur.
+                            </p>
+                        </div>
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
 
-                    <?php
-                $pages = [
-                    "dashboard.php"   => "Dashboard",
-                    "partenaires.php" => "Partenaires",
-                    "vente.php"       => "Ventes",
-                    "personnels.php"  => "Personnels",
-                    "rapport.php"     => "Rapports",
-                    "sortie.php"      => "Sorties",
-                    "produits.php"    => "Produits",
-                    "parametres.php"  => "Paramètres",
-                    "usage.php"       => "Usages",
-                    "unite.php"       => "Unités",
-                    "articles.php"    => "Articles",
-                    "magasin.php"     => "Magasin",
-                    "corbeille.php"   => "Corbeille",
-                    "entree.php"      => "Entrées"
-                ];
+                            <?php
+                            $pages = [
+                                "dashboard.php"   => "🏠 Accueil",
+                                "partenaires.php" => "🤝 Nos Partenaires",
+                                "vente.php"       => "💰 Ventes",
+                                "personnels.php"  => "👥 Personnels",
+                                "rapport.php"     => "📄 Rapports",
+                                "sortie.php"      => "📤 Sorties vers le Fournil",
+                                "produits.php"    => "🍞 Nouvelles Productions",
+                                "parametres.php"  => "⚙️ Paramètre",
+                                "usage.php"       => "🎁 DONS et Usages internes",
+                                "unite.php"       => "⚖️ Unité de mesure",
+                                "articles.php"    => "📦 Nos Articles",
+                                "magasin.php"     => "🏪 Magasin stock",
+                                "corbeille.php"   => "🗑 Articles gâtés / Corbeille",
+                                "bilan.php"      => "📊 Bilan Global",
+                                "entree.php"      => "📥  Entrées vers le Magasin"
+                            ];
 
-                foreach ($pages as $fichier => $nom):
-                ?>
+                            foreach ($pages as $fichier => $nom):
+                            ?>
 
-<label class="flex items-center gap-2 bg-gray-100 hover:bg-amber-50 transition p-2 rounded-lg cursor-pointer">
+                                <label class="flex items-center gap-2 bg-gray-100 hover:bg-amber-50 transition p-2 rounded-lg cursor-pointer">
 
-    <input type="checkbox"
-        name="permissions[]"
-        value="<?= $fichier ?>"
-        class="w-4 h-4 accent-amber-600">
+                                    <input type="checkbox"
+                                        name="permissions[]"
+                                        value="<?= $fichier ?>"
+                                        class="w-4 h-4 accent-amber-600">
 
-    <span class="text-xs">
-        <?= $nom ?>
-    </span>
+                                    <span class="text-xs">
+                                        <?= $nom ?>
+                                    </span>
 
-</label>
+                                </label>
 
-<?php endforeach; ?>
+                            <?php endforeach; ?>
 
                         </div>
 
@@ -395,8 +472,8 @@ focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" required>
 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none">
 
                         <p class="text-xs text-gray-500 mt-1">
-                            Code envoyé à :
-                            <b>mariussawo@gmail.com</b>
+                            Contactez votre fournisseur :
+                            <b>ETIM-Bénin</b> pour recevoir le code.
                         </p>
 
                     </div>
@@ -516,7 +593,7 @@ focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none">
                             "hover:bg-amber-700"
                         );
 
-                    alert("Code envoyé à mariussawo@gmail.com");
+                    alert("Code envoyé à votre fournisseur : ETIM-Bénin");
 
                 } else {
 

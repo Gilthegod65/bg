@@ -10,7 +10,7 @@ $conn = new mysqli("localhost", "root", "", "boulangerie");
 if ($conn->connect_error) die("Erreur : " . $conn->connect_error);
 
 $utilisateurId = $_SESSION['utilisateur_id'];
-$roleActuel = $_SESSION['role'] ?? 'employe';
+$roleActuel = $_SESSION['type_compte'] ?? 'employe';
 
 /* =========================
    AJOUT UTILISATEUR (ADMIN)
@@ -28,6 +28,33 @@ if ($roleActuel === 'admin' && isset($_POST['ajouter'])) {
     ");
     $stmt->bind_param("ssss", $nom, $email, $motdepasse, $role);
     $stmt->execute();
+
+$nouvelUtilisateurId = $conn->insert_id;
+
+// Permissions par défaut
+$pages = [
+    'dashboard.php',
+    'vente.php',
+    'partenaires.php'
+];
+
+foreach($pages as $page){
+
+    $stmtPerm = $conn->prepare("
+        INSERT INTO permissions
+        (utilisateur_id, page, autorise)
+        VALUES (?, ?, 1)
+    ");
+
+    $stmtPerm->bind_param(
+        "is",
+        $nouvelUtilisateurId,
+        $page
+    );
+
+    $stmtPerm->execute();
+}
+
 }
 
 /* =========================

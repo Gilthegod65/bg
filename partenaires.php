@@ -1,5 +1,6 @@
 <?php
 session_start();
+require_once 'verifier_permission.php';
 
 /* =========================
    CONNEXION BASE DE DONNÉES

@@ -70,14 +70,16 @@ try{
 
     $mail->setFrom(
         'mariussawo@gmail.com',
-        'Diallo Store'
+        'Logiciel ETIM-Bénin'
     );
 
     $mail->addAddress($emailAdmin);
 
     $mail->isHTML(true);
+    $mail->CharSet = 'UTF-8';
+    $mail->Encoding = 'base64';
 
-    $mail->Subject = 'Code de validation administrateur';
+    $mail->Subject = 'Code de validation utilisateur';
 
     $mail->Body = "
     <div style='font-family:Arial;padding:20px'>
